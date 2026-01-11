@@ -1,0 +1,411 @@
+\documentclass[14pt,a4paper,oneside]{extbook}
+%\documentclass[12pt,a4paper,oneside]{book}
+
+%---------------------- PACCHETTI BASE ----------------------
+\usepackage[italian]{babel}
+\usepackage[utf8]{inputenc}
+% Map common Unicode symbols to LaTeX to avoid "Unicode character ... not set up" errors
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}% Unicode '≈'
+\DeclareUnicodeCharacter{2212}{-}% Unicode minus to hyphen
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{float}
+\geometry{a4paper, top=3cm, bottom=3cm, left=3cm, right=3cm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+% Per gestire immagini
+\usepackage{graphicx}
+% Permette nomi di file con spazi e percorsi complessi
+\usepackage{grffile}
+% Macro sicura per includere immagini: se il file non esiste, mostra un riquadro con il nome del file
+\newcommand{\maybeincludegraphics}[2][]{%
+    \IfFileExists{#2}{\includegraphics[#1]{#2}}{\fbox{Immagine mancante: #2}}%
+}
+% Imposta i percorsi relativi per le immagini (cartelle con spazio nel nome)
+\graphicspath{{./}}
+
+\usepackage{amsmath,amssymb}
+\usepackage{csquotes}
+\usepackage{tocloft}
+\usepackage[round, authoryear]{natbib}  % Aggiungi questa riga
+%---------------------- METADATI TESI ---------------------
+\newcommand{\universita}{UNIVERSITA’ DEGLI STUDI DI MODENA E REGGIO EMILIA
+}
+\newcommand{\presidente}{Presidente: Prof Luigi Generali}
+\newcommand{\corsodilaurea}{SCUOLA DI MEDICINA E CHIRURGIA CORSO DI LAUREA IN IGIENE DENTALE}
+\newcommand{\titolo}{L’IMPORTANZA DI UN CORRETTO MANTENIMENTO ED USO DEI DISPOSITIVI OCCLUSALI RIMOVIBILI IN AMBITO SPORTIVO}
+\newcommand{\sottotitolo}{REVISIONE DELLA LETTERATURA}
+\newcommand{\autore}{Giacomo \textbf{Trotta}}
+\newcommand{\relatore}{Prof. Luigi \textbf{Generali}}
+\newcommand{\correlatore}{Prof. Alessandro \textbf{Chiesa}}
+\newcommand{\annoaccademico}{Anno Accademico 2025--2026}
+
+%---------------------- FRONTESPIZIO ----------------------
+\begin{document}
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    {\Large \textbf{\universita}\par}
+    \vspace{0.8cm}
+    {\large \textbf{\corsodilaurea}\par}
+    {\large \textbf{\emph{\presidente}}\par}\vspace{1.5cm}
+    {\large\textbf{ TESI DI LAUREA} \par}
+    \vspace{1.5cm}
+    {\large\bfseries \titolo \par}
+    \vspace{0.5cm}
+    {\large \bfseries\sottotitolo \par}
+    \vspace{3cm}
+
+    \begin{tabular}{p{0.45\textwidth} p{0.45\textwidth}}
+        \textbf{Relatore:} & \textbf{Laureando:} \\
+        \relatore & \autore \\
+        \textbf{Correlatore:} & \\
+        \correlatore &
+    \end{tabular}
+
+    \vfill
+    {\Large \bfseries\annoaccademico \par}
+\end{titlepage}
+
+%---------------------- FRONT MATTER ----------------------
+\frontmatter
+\pagestyle{plain}
+
+\tableofcontents
+
+
+%---------------------- MAIN MATTER ----------------------
+\mainmatter
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\nouppercase{\leftmark}}
+\fancyhead[RE]{\nouppercase{\rightmark}}
+
+\chapter*{PREMESSA}
+\addcontentsline{toc}{chapter}{PREMESSA}
+
+Il primo scopo di questa revisione è analizzare la letteratura riguardante le tecniche di sanificazione e il corretto utilizzo dei dispositivi sportivi di protezione orale (mouthguards), per valutare come la letteratura affronti l'argomento e se esistano ricerche esaustive sulla disinfezione dei mouthguards utilizzati da adulti e da bambini/adolescenti.
+Si vuole inoltre fornire una guida pratica al corretto mantenimento e alla disinfezione dei mouthguards, specialmente quando questi dispositivi vengono usati così frequentemente nella vita quotidiana.
+
+
+
+
+
+
+\chapter{CAPITOLO PRIMO}
+\section{Che cosa sono i dispositivi sportivi di protezione orale}
+
+La maggior parte delle affezioni del distretto stomatognatico, sia di origine microbica sia di natura funzionale, è in gran parte prevenibile. I traumi orali, in particolare quelli connessi all’attività sportiva, possono essere ridotti mediante l’impiego di dispositivi progettati per attenuarne gli effetti, facilitare la gestione clinica e favorire la guarigione. I dispositivi di protezione orale per lo sport, detti mouthguards, vengono utilizzati dagli atleti per proteggere denti, strutture ossee mascellari e l’articolazione temporo-mandibolare (ATM) durante lo svolgimento dell’attività fisica. Il glossario protesico definisce il paradenti come un dispositivo occlusale rimovibile utile a diminuire le lesioni orali e a preservare i denti e i tessuti circostanti da traumi. L’American National Standards Institute/American Dental Association (ANSI/ADA) classifica i mouthguards nelle seguenti tipologie:
+\begin{enumerate}
+    \item Tipo I. Stock
+    \item Tipo II. Bocca
+    \item Classe 1. Termoplastico
+    \item Classe 2. Composizione chimica
+    \item Tipo 3. Personalizzato
+    \item Classe 1. Sottovuoto
+    \item Classe 2. Modello formato.
+\end{enumerate}
+Ora verranno descritte le tre principali categorie di mouthguards:
+
+
+\begin{itemize}
+\item Protezioni dentali di Tipo I:
+sono solitamente un dispositivo a forma di U, contenente una scanalatura centrale che circonda ma non si adatta alla dentizione di un individuo. Non contengono caratteristiche di ritenzione e sono tenuti in posizione stringendo i denti.
+\item Protezione dentale di Tipo 2:
+comprendono i materiali termoplastici "bolliti e morsi", che dopo l'ammorbidimento da calore vengono posizionati intraoralmente per consentire un certo adattamento alle caratteristiche intraorali di un individuo. Alcuni dispositivi di tipo 2 sono stati segnalati per scarsa aderenza e stabilità; durante il loro utilizzo possono interferire con la ventilazione e possono perdere spessore durante lo stampaggio, che può fornire meno protezione. Inoltre, l'indagine di alcuni materiali del tipo 2 ha dimostrato che alcuni materiali hanno un ampio intervallo di temperatura richiesto per consentire una corretta termo-modellazione e manipolazione intraorale. Stranamente, lo standard ADA n. 99 contiene anche una classificazione protettori buccali "Chemical Setting", di cui non è noto un esempio disponibile in commercio.
+\item Protezioni dentali di Tipo 3:
+possono essere personalizzate, fornendo una maggiore protezione poiché sono fabbricate su un modello di pietra che replica la dentizione e i tessuti molli del paziente. La protezione da traumi fornita è migliore poiché il tipo 3 offre una migliore ritenzione, stabilità e comfort. I dispositivi di tipo 3 possono essere ulteriormente suddivisi in due classi in base al metodo di fabbricazione: Classe 1 - Sottovuoto e Classe 2 - Modello formato. Copre adeguatamente l'intera dentizione e i tessuti molli con spessore ed estensioni adeguate nelle aree vestibolari. Inoltre è possibile una protezione personalizzata per pazienti con apparecchi ortodontici fissi. La forma ottimale di questo tipo offre una migliore stabilità con un minore deterioramento delle funzioni fisiologiche dell'utilizzatore.
+\end{itemize}
+
+\citep{dercole2014influence}   
+
+\section{Storia}
+{Le prime notizie della fabbricazione di mouthguards rudimentali risalgono alla fine del 1890.
+I pugili inglesi dell’epoca iniziano ad autoprodursi dispositivi simili ai mouthguards con cotone, spugna e piccoli pezzi di legno tenuti insieme da nastro adesivo.
+Nel 1892 un dentista di Londra, Woolf Krause, crea il primo mouthguard in guttaperca per gli incisivi mascellari di un pugile.
+Tra il 1910 e il 1920 il pugile Ted Lewis (figura \ref{prima figura}) utilizzò per i suoi incontri il primo mouthguard riutilizzabile, creato da Philip Krause, figlio di Woolf Krause.
+Dall'Inghilterra l'uso di questi dispositivi si diffuse rapidamente tra i pugili di tutta Europa e negli USA.
+Bisogna attendere il 1951 per la realizzazione di un modello innovativo di protezione intra-orale: Cathcart utilizzò guttaperca rinforzata con tela di rete per realizzare un dispositivo progettato sul rilievo di impronte dentarie. Sempre Cathcart, nel 1958, creò il primo modello semi-adattabile che attirò l'interesse della professione odontoiatrica e portò la produzione dei mouthguards su scala industriale.
+I mouthguards si diffondono in Paesi quali l’Australia, Nuova Zelanda, Sudafrica, Inghilterra e Usa soprattutto correlati a discipline come il pugilato, il rugby, l’hockey, il polo e il football.
+Negli anni Ottanta l’utilizzo di questi dispositivi viene reso obbligatorio nel pugilato, nelle arti marziali, nella pallacanestro (universitaria/USA), nel polo, nel football americano e nell’hockey su prato e su ghiaccio (femminile e giovanile).
+Sia i materiali che le forme subiscono notevoli variazioni negli anni.
+Le gomme e i suoi derivati utilizzate per le prime realizzazioni vengono sostituite dall'attuale etilene-vinil-acetato (EVA).
+Anche le forme, che sono passate da modelli mono-mascellari a modelli bi-mascellari, hanno subito notevoli variazioni.
+Alla fine degli anni Ottanta viene introdotto da Serge Sametzsky un modello di mouthguard rinforzato sulla superficie vestibolare, per distribuire meglio le forze traumatiche sull’intera arcata.}
+
+
+
+
+% Immagine inserita dall'utente: posizione prima del capitolo 1.3
+
+\begin{figure}[H]
+    \maybeincludegraphics[width=0.8\textwidth]{foto2 .pdf}
+\caption{Ted Lewis indossa il primo mouthguard riutilizzabile.}
+\label{prima figura}
+\end{figure}
+
+\section{Metodiche e materiali utilizzati}
+{I mouthguard sportivi sono classificati dall'American Standards for Testing Materials in tre categorie:} 
+\citep{dercole2014influence}.  
+\begin{itemize}
+    \item  Paradenti del Commercio, o Stock Mouthguards; 
+    \item  Paradenti Preformati, o Boil and Bite;
+\item Paradenti Individuali, o su misura.
+\end{itemize}
+
+{Dopo la guttaperca sono stati utilizzati, per la realizzazione dei mouthguards, materiali di derivazione petrolchimica, polivinilcloruro (PVC), copolimeri di vinilacetato, poliuretano e copolimeri di etilene.
+Il materiale di elezione, per la realizzazione di questi dispositivi, oggi è l’Etilene-vinil-acetato (EVA), una plastica polimerica di etilene e acetato di vinile, nota per le caratteristiche di elasticità, alta flessibilità e biocompatibilità certificata.
+L’EVA si presenta come un materiale termoplastico a bassa cristallinità.
+Dalla copolimerizzazione dei polimeri viene prodotto un composto trasparente elastico in grado di assorbire le forze generate nelle attività sportive in grado di produrre un trauma.
+La grande adattabilità dell’EVA alla situazione orale gli permette di essere indicato anche negli adolescenti sottoposti a trattamenti ortodontici.
+Materiali per la fabbricazione di questi dispositivi sono tradizionalmente l'etilene-vinil-acetato (EVA), un copolimero termoplastico noto per le proprietà di assorbimento degli urti e per la capacità di distribuire l'energia dell'impatto, pur presentando alcuni limiti meccanici e termici. Un'ulteriore considerazione importante è che, in base alla marca del prodotto, si possono osservare diversi contenuti di copolimero EVA che influenzano le prestazioni. Le variazioni del materiale EVA hanno incluso nanoparticelle d'argento per aggiungere proprietà antibatteriche; altri adattamenti per migliorare l'assorbimento degli urti hanno compreso gomma porosa, intercalari di silicone, mesh in nylon-silicone e modifiche all'uretano. Alcuni miglioramenti hanno previsto celle d'aria interne, da sole o combinate con inserti di materiale duro, schiume a celle chiuse e intercalari in silicone. Altri materiali considerati comprendono copolimeri poliolefinici e microstrutture controllate proposte per offrire prestazioni migliorate rispetto a EVA, con maggiore flessibilità, minore assorbimento d'acqua o maggiore resistenza agli urti rispetto all'EVA. Sebbene questi materiali siano stati proposti per offrire vantaggi, i test attuali non forniscono prove conclusive di una superiorità generalizzata di uno specifico materiale nel soddisfare i requisiti funzionali.
+Sono stati proposti diversi modelli di mouthguards; tutti devono essere progettati per adattarsi al meglio alle arcate. Lo spessore è il fattore principale per le prestazioni meccaniche e l'assorbimento degli urti: la letteratura suggerisce uno spessore ottimale di EVA di circa 4 mm. Uno spessore superiore a 4 mm può aumentare lievemente la resistenza all'impatto, ma può anche provocare disagio all'utente. Le raccomandazioni di progettazione includono la copertura del tessuto molle fino a 2 mm dal riflesso vestibolare; lo spessore non dovrebbe impedire la corretta chiusura delle labbra né compromettere la funzione delle guance. Alcuni autori hanno sollevato dubbi sul disegno palatale dei mouthguards, ma si raccomanda comunque un'estensione palatale di 6–10 mm. I dispositivi devono estendersi fino alla maggior parte dei molari distali posteriori, con l'occlusione regolata per consentire alla mascella di posizionarsi fisiologicamente e favorire l'assorbimento degli urti. Indipendentemente dal design, un accurato adattamento è fondamentale: se i dispositivi di protezione sono instabili o presentano scarsa ritenzione, potrebbero non offrire una protezione ottimale e ciò ostacolerebbe la conformità. La ritenzione è strettamente correlata alla progettazione e all'accuratezza di adattamento nelle aree della sottosezione cervicale.
+Nella letteratura sono state presentate modalità di valutazione potenzialmente poco chiare. Le limitazioni dei test di laboratorio includono l'incapacità di riprodurre la conformità del complesso cranio-mandibolare e la mancanza di metodi di prova standardizzati rende difficile correlare i risultati tra studi diversi. Sebbene la maggior parte delle prove d'impatto sia stata effettuata in condizioni di laboratorio, è stato segnalato almeno un test in vivo su volontari. Pur fornendo dati potenzialmente più realistici rispetto agli studi in vitro, i risultati di tale studio in vivo sono stati limitati dalla piccola dimensione del campione e dalla variabilità umana, che devono essere considerate. Si suggerisce che i test di impatto vengano effettuati con oggetti specificamente correlati allo sport in questione. Le valutazioni dell'assorbimento delle sollecitazioni hanno incluso estensimetri, sensori a griglia in fibra di Bragg, sensori a pellicola, sensori di triangolazione laser e laser Doppler vibrometri.
+Il tipo 3 utilizza metodi di fabbricazione che comprendono termoformatura sotto vuoto, iniezione a pressione e flasking. Sia il sistema a vuoto sia l'iniezione a pressione prevedono il riscaldamento del materiale fino a raggiungere una consistenza modellabile. Il metodo a vuoto genera una pressione negativa che trascina il materiale riscaldato sul modello dentale, mentre la tecnica a pressione utilizza aria compressa per forzare il materiale sul modello. Il metodo di formatura sotto vuoto è generalmente più semplice e conveniente, ma può produrre mouthguards con spessori ridotti e variabili a causa di un riscaldamento non uniforme. Il metodo di iniezione a pressione fornisce uno spessore più uniforme e un migliore adattamento; è adatto per una fabbricazione laminata ma può richiedere fino a 10 minuti rispetto ai circa 2 minuti del metodo a vuoto. La tecnica di flasking prevede la realizzazione di un modello in cera, che viene poi "flaskato" e trasformato utilizzando una resina resiliente, similmente al metodo impiegato per la fabbricazione di protesi. Questa revisione si concentrerà sulla tecnica di formatura sotto vuoto, come riportato prevalentemente in letteratura. Il consenso sulla preparazione del modello di lavoro raccomanda di ridurre l'altezza del modello a 20 mm nella zona degli incisivi centrali e a 15 mm nella zona del primo molare. Per garantire uno spessore adeguato del materiale per i denti anteriori e il solco, l'inclinazione ottimale dei denti anteriori del modello è segnalata tra 30° e 45°. Per la termoformatura si raccomanda una temperatura di circa 120°C per i materiali EVA; un cedimento ("sag") di circa 15 mm durante il riscaldamento è indicativo di una temperatura di formatura adeguata. Il dispositivo di stampaggio a vuoto dovrebbe essere avviato prima che il materiale sagomante venga posto sul modello, poiché il dispositivo può influenzare lo spessore. Per ottenere uno spessore ottimale è importante considerare la posizione e l'angolazione del modello sulla piattaforma del formatore, insieme alla manipolazione dei fogli laminati. Alcune indagini hanno consigliato di centrare il modello nel formatore a vuoto, minimizzando la distanza tra il modello e il telaio del materiale, mentre altri propongono di spostare il modello in avanti di circa 20 mm poco prima di iniziare la formatura a vuoto.
+Altri metodi hanno approvato l'inserimento di una scanalatura centrale nel foglio laminato.
+La fabbricazione additiva è attualmente disponibile, ma i processi sono in fase di ulteriore sviluppo. I metodi riportati includono la modellazione a deposizione fusa (FDM), tecnica strato per strato in cui filamenti riscaldati vengono depositati da una testa di estrusione. Il getto fotopolimerico impiega polimeri fotopolimerizzabili depositati e induriti strato su strato. I materiali utilizzati nelle tecnologie additive possono includere EVA, copoliesteri termoplastici, acido polilattico (PLA), polistirene, polimetilmetacrilato, poliuretano e altri polimeri.
+La preoccupazione del pubblico per le commozioni cerebrali legate allo sport è evidente; la ricerca mira a colmare le lacune esistenti nella conoscenza clinica e nello sviluppo di strategie di prevenzione. Sebbene singolarmente raramente provochino manifestazioni cliniche acute, si ritiene che i danni possano essere cumulativi. Questo danno cumulativo può essere implicato nel progressivo deterioramento neurologico, potenzialmente dannoso e permanente; tali effetti potrebbero non manifestarsi fino a diversi anni dopo. La capacità dei mouthguards di ridurre o modificare le forze concussive è dibattuta: studi precedenti hanno fornito prove modeste o limitate. Tuttavia, ricerche più recenti suggeriscono che questi dispositivi possono avere un ruolo nella riduzione e/o prevenzione delle commozioni cerebrali, specialmente se affiancati da sensori elettronici in grado di misurare le forze d'impatto in tempo reale. La tecnologia combinata ha fornito evidenze di traumi e lievi lesioni cerebrali traumatiche derivanti dal pugilato, dalle arti marziali, dal calcio e da altri sport di contatto. L'impiego di protezioni dentali sportive dotate di sensori che forniscono dati in tempo reale è promettente; tuttavia, è ancora da valutare se l'integrazione di sensori elettronici possa influire sulle capacità protettive dei dispositivi. Sono necessari studi ben controllati per produrre evidenze solide utili alla prevenzione delle commozioni cerebrali nello sport.
+Attualmente non esiste uno standard internazionale. Gli standard e/o le linee guida regionali esistenti richiedono una revisione e un aggiornamento per riflettere le opzioni attuali e future per lo sviluppo e le capacità di questi sistemi. Sebbene storicamente stabiliti in buona fede, i requisiti standard attuali si basano su valori arbitrariamente scelti derivati senza prove cliniche. I metodi eterogenei rendono difficile il confronto e la correlazione dei risultati, con la necessità di stabilire un protocollo standard di test d'impatto. Più importante, studi in vivo sono necessari per fornire dati per stabilire prove-raccomandazioni, nonché standard di prova realistici. Tuttavia, è riconosciuto che gli studi clinici sono difficili, e avere dimensioni del campione adeguate potrebbe spiegare la natura variabile di entrambi i materiali e dei soggetti umani coinvolti. Inoltre, gli studi clinici presentano difficoltà nel controllare le condizioni divalutazione e le spese che comportano. Le limitazioni degli studi clinici in vivo possono essere compensate con metodi in silicio che coinvolgono modelli 3D FEA basati su informazioni di studio pilota. Mentre è necessario studiare nuovi materiali per la fabbricazione additiva, sarebbero utili anche altri studi che riguardino la pertinenza di alcuni requisiti standard esistenti (ad esempio, durezza, assorbimento d'acqua, ecc.).
+Le protezioni dentali sportive sono dispositivi collaudati che prevengono e alleviano potenziali traumi oro-facciali endemici con gli eventi atletici. I dentisti devono essere consapevoli dei molti fattori diversi che includono i materiali variabili, i diversi metodi di fabbricazione e le tecniche formative disponibili. La fabbricazione additiva è disponibile, ma è in fase di ulteriore sviluppo e ha il potenziale per produrre dispositivi con una migliore vestibilità di progettazione e prestazioni protettive migliori rispetto agli apparecchi convenzionalmente. Sono necessarie ulteriori ricerche per fornire dati basati su prove concrete che aiutino ad aggiornare e rivedere gli standard, a omogeneizzare le metodologie di test e a indagare il ruolo dei mouthguards nell'alleviamento e nella prevenzione delle commozioni cerebrali.
+Lo scopo di questa relazione tecnica di procedura spiega il protocollo di fabbricazione per un nuovo protettore orale sportivo (MG) stampato in 4D basato sulla tecnologia di stampa 4D.
+Metodi Per la scansione di un modello di arco mascellare sono stati utilizzati per uno scanner intra-orale. Un mouthguards sportivo a due strati è stato progettato sulla base del modello scansionato utilizzando software di progettazione assistita da computer e l'output in un formato di file standard. Per il materiale ne sono stati utilizzati due tipi, un elastomero termoplastico in poliuretano a memoria di forma con una temperatura unica di transizione vetrosa per lo strato esterno e un elastomero termoplastico per lo strato interno. Entrambi i dispositivi sono stati stampati utilizzando una stampante 3D per la modellazione a deposizione fusa e assemblati con adesivi dopo aver rifinito il materiale di supporto. Per confermare le prestazioni di memoria della forma del mouthguard fabbricato stampato in 4D, è stata eseguita un'analisi di deviazione sovrapponendo i dati della superficie interna del dispositivo fabbricato e l’altro dispositivo la cui forma è stata recuperata. La distanza tra i dati ottenuti mediante l'analisi della deviazione è stata calcolata e il valore dell'errore quadrato medio (mm) è stato determinato.
+Si conclude che la tecnologia di stampa 4D semplifica i processi complessi richiesti dai metodi convenzionali. Inoltre, supera i problemi convenzionali della stampate in 3D, come la ridotta precisione di montaggio causata dalla deformazione, perché questa tecnologia impiega materiali a memoria di forma.}
+\section{Funzioni e raccomandazioni di utilizzo}
+{I mouthguards consentono di attuare una prevenzione di tipo diretto: proteggendo infatti gli incisivi superiori da impatti frontali diretti; forniscono una protezione dei confronti di lacerazioni dei tessuti molli distanziandoli dai denti (molto importante negli atleti portatori di apparecchi ortodontici fissi), proteggono tutti gli elementi dentari dal trauma indiretto derivante da un impatto violento che agisca con le arcate in occlusione, riducono i rischi di fratture della mandibola per colpi provenienti dal basso, riducono la forza con cui traumi sulla mandibola possono trasmettersi, con meccanismo indiretto, a denti, cranio, collo e articolazione temporo-mandibolare \citep{Spinas2009}
+L’uso di tali dispositivi dovrebbe essere incentivato molto presto nell’età e dovrebbero essere gli stessi allenatori a convincere i propri atleti ad utilizzarlo sia in allenamento che durante le competizioni sportive.
+Spinas afferma che l’inserimento nelle commissioni mediche sportive regionali di odontoiatri, formati nel campo dell’odontoiatria sportiva, sarebbe di stimolo all’introduzione dell’odontoiatria dello sport nelle società professionistiche, specialmente nei settori giovanili. Ciò determinerebbe un’innegabile diminuzione degli eventi traumatici e soprattutto della gravità degli esiti patologici, con conseguente riduzione dei costi sociali consecutivi e associabili a tali fenomeni. }
+
+\chapter{CAPITOLO SECONDO}
+\section{Possibili problematiche indotte}
+{Le protezioni dentali sportive, indossate nella cavità orale per prevenire lesioni da attività fisica, sono continuamente esposte a numerosi microrganismi responsabili di infezioni orali. Per questo motivo sono stati studiati con attenzione i metodi ottimali di pulizia per tali dispositivi. Nel presente lavoro abbiamo valutato l'efficacia di un detergente specifico per paradenti sulla formazione di biofilm microbico sia in modelli in vitro che in condizioni in vivo.
+
+In vitro, abbiamo testato l'azione di pulizia su dischi in etilene‑vinil‑acetato (EVA) colonizzati da biofilm batterici costituiti dal commensale Streptococcus oralis, dal batterio cariogenico Streptococcus mutans e dall’opportunista Staphylococcus aureus. I dischi contaminati sono stati trattati con acqua distillata sterile (CTRL) e con lavaggio ultrasonico (UW); come confronti positivi sono stati impiegati il detergente MC e l’ipoclorito di sodio (NaClO). Successivamente sono stati determinati i conteggi di cellule batteriche vitali e, mediante microscopia elettronica, sono state osservate le colonie batteriche aderenti ai fogli prima e dopo i trattamenti.
+
+In vivo, sul protettore dentale sportivo usato dagli sperimentatori, sono stati valutati il grado di pulizia e i conteggi di cellule microbiche vitali totali, di streptococchi e di funghi opportunisti (Candida) dopo l’uso con e senza i trattamenti UW e MC.
+
+I risultati mostrano che il trattamento con MC ha ridotto in modo significativo il numero di cellule batteriche nei biofilm testati rispetto a CTRL e UW. La microscopia elettronica ha evidenziato la presenza di biofilm su tutti i dischi EVA prima della pulizia e ha rilevato una minore adesione batterica sui dischi sottoposti a MC rispetto a quelli trattati con CTRL e UW. Inoltre, il grado di pulizia dei protettori sportivi utilizzati risultava significativamente superiore dopo il trattamento con MC rispetto al solo CTRL; analogamente, i conteggi di cellule microbiche vitali sul protettore orale sperimentale erano nettamente inferiori rispetto ai campioni CTRL.
+
+In sintesi, l’azione detergente del MC contro i batteri orali si è dimostrata più efficace del lavaggio ultrasonico. Il trattamento con MC potrebbe quindi rappresentare un metodo di pulizia promettente per i mouthguards, con potenziali applicazioni future nella protezione degli atleti dalle infezioni orali.} 
+
+\section{Malattie del cavo orale associate all'uso dei mouthguards}
+Le protezioni dentali sportive non prevengono soltanto lesioni traumatiche come fratture dentarie \citep{Bergman2017,Cicek2021}, ma sono state anche associate a un effetto protettivo nei confronti delle commozioni cerebrali quando indossate correttamente durante l'attività sportiva \citep{Nakajima2017,Ono2020}. L'impiego dei mouthguards è in costante aumento, perché numerose organizzazioni sportive ne hanno fatto un requisito di sicurezza. Il materiale di riferimento per la maggior parte dei dispositivi è il vinile etilene‑acetato (EVA).
+
+Le patologie del cavo orale, quali carie e malattie parodontali, derivano da infezioni batteriche che si stabiliscono mediante la formazione di biofilm. I batteri che formano biofilm aderiscono saldamente alle superfici solide creando una matrice extracellulare di polisaccaridi e proteine che li protegge \citep{Høiby2014}. Il batterio cariogeno Streptococcus mutans e il commensale orale Streptococcus oralis — un gram‑positivo facoltativo — sono noti per la loro capacità di formare biofilm stabili sulle superfici orali \citep{NobbsLamontJenkinson2009}. Staphylococcus aureus, un cocco gram‑positivo opportunista, può causare infezioni difficili da trattare; i ceppi multiresistenti rappresentano un rilevante problema sanitario globale \citep{Shrivastava2018,SedaratTaylorRobinson2022}. Pur non essendo sempre presente nel cavo orale, S. aureus può persistere su mucose e canali radicolari e risultare resistente a disinfezioni e terapie convenzionali \citep{SmithJacksonBagg2001}.
+
+Poiché i protettori dentali sportivi vengono mantenuti in bocca per periodi prolungati, sono soggetti a contaminazione dalla flora orale e possono favorire alitosi, carie e malattie parodontali. Ad esempio, è stato riportato che S. oralis può persistere fino a 14 giorni dopo un utilizzo di soli 5 minuti di una protezione orale sportiva \citep{Ogawa2012}. Per questi motivi, la pulizia quotidiana, la manutenzione corretta e l'adozione di protocolli di igiene adeguati per i protettori dentali sono essenziali per ridurre la contaminazione batterica e i rischi associati.
+
+\section{Principali metodi di pulizia}
+{Le tecniche di pulizia dei protettori dentali sportivi si dividono principalmente in metodi meccanici e chimici \citep{Glass2011,HasegawaSatoKimoto2020,Tanabe2021}. Le procedure meccaniche includono l'uso di spazzole morbide e acqua: sebbene efficaci nel rimuovere parte della placca, la spazzolatura può generare micrograffi sulla superficie dei fogli in EVA favorendo una successiva ritenzione microbica. Inoltre, come per altre protesi rimovibili, alcune aree anatomiche del dispositivo risultano difficili da raggiungere con la sola azione meccanica.
+
+Al contrario, trattamenti chimici con detergenti e disinfettanti si sono dimostrati in grado di ridurre in modo più efficace la contaminazione microbica: Glass et al. (2011) hanno riportato una diminuzione della carica microbica con l'uso quotidiano di detergenti, mentre Tanabe et al. (2021) hanno osservato che uno spray detergente ha ucciso oltre il 99% di Streptococcus sobrinus coltivato su EVA in 60 s. Nonostante questi evidenti vantaggi, in Giappone non esistono ancora linee guida standardizzate sulla pulizia dei paradenti.
+
+Per contribuire allo sviluppo di raccomandazioni standard, nello studio qui descritto è stato valutato l'effetto di un detergente commerciale per paradenti (Aligner Retainer Cleaner, Morimura, Giappone; indicato qui come MC) su dispositivi in EVA mediante approcci in vitro e in vivo.
+
+Studio in vitro — preparazione dei campioni
+Campioni di foglio in EVA sono stati ottenuti termoformando il materiale su modelli in pietra ricavati da impronte in alginato; dai fogli così ottenuti sono stati ricavati dischi sperimentali. I dischi sono stati forati e ridotti a campioni di 5 mm di diametro, sterilizzati con ossido di etilene prima dell'uso.
+
+Ceppi batterici e condizioni di coltura
+I ceppi testati sono stati S. mutans NCTC 10449, S. oralis ATCC 9811 e S. aureus FDA209P. Le colture sono state condotte su terreno BHI agar e incubate a 37 °C in condizioni anaerobiche (80)% N2, 10% H2, 10% CO2) fino alla fase stazionaria. Per favorire la formazione di biofilm è stato impiegato un terreno contenente saccarosio, noto per stimolare la sintesi di glucani insolubili da parte di S. mutans (Hamada & Slade, 1980); analoghi fenomeni sono stati osservati per S. aureus in studi precedenti \citep{Murakami2021}.
+
+Protocollo di trattamento e valutazione
+Per ogni ceppo sono stati formati biofilm su 24 dischi EVA incubati per 24 h. I dischi con biofilm sono stati suddivisi in quattro gruppi (6 dischi per gruppo) e trattati come segue: immersione in 150 ml di acqua distillata sterile a 40 °C (CTRL); lavaggio ultrasonico in acqua distillata sterile (UW) con pulitore ad ultrasuoni a 48 W e 27 kHz per 10 min; immersione in soluzione contenente il detergente MC a 40 °C per 10 min (MC); immersione in 150 ml di ipoclorito di sodio 250 ppm a 40 °C per 10 min (NaClO, controllo positivo). La temperatura è stata uniformata a 40 °C per tutti i gruppi in accordo alle istruzioni del detergente in compresse.
+
+Dopo il trattamento i dischi sono stati sciacquati, posti in provette con 1 ml di PBS e sottoposti a vortex e a trattamento ad ultrasuoni per 10 min per rimuovere i batteri aderenti. Le sospensioni sono state diluite e seminate su piastre di agar BHI; le unità formanti colonia (CFU) sono state conteggiate dopo incubazione. Gli esperimenti sono stati ripetuti in triplice copia e analizzati statisticamente.
+
+Osservazioni morfologiche
+Per l'osservazione in microscopia elettronica a scansione (SEM) i dischi sono stati fissati in tampone fosfato con 4% paraformaldeide e 2% glutaraldeide per 24 h e poi disidratati tramite una serie crescente di etanolo (20–100%). Le immagini SEM hanno permesso di valutare qualitativamente la presenza e la densità del biofilm sulle superfici EVA prima e dopo i trattamenti.
+
+Studio in vivo — disegno sperimentale
+Lo studio clinico ha arruolato dieci volontari sani (età media 28,8 ± 2,4 anni; 4 uomini, 6 donne) con dentizione completa; il protocollo è stato approvato dal comitato etico dell'Università Aichi Gakuin (n. 644) e tutti i partecipanti hanno fornito consenso informato scritto. Per ciascun soggetto è stato realizzato un paradenti in EVA spesso 3 mm mediante termoformatura su modello in pietra. I partecipanti hanno indossato il paradenti per 2 h al giorno per 4 giorni; dopo la rimozione lo hanno conservato in contenitore asciutto e sono stati istruiti a indossarlo almeno 1 h dopo aver lavato i denti dopo i pasti.
+
+Valutazioni in vivo
+È stato adottato un disegno a bocca divisa: ogni paradenti è stato sezionato medianamente e una metà è stata trattata come controllo (lavaggio con sola acqua corrente, CTRL) mentre l'altra metà è stata sottoposta a immersione in MC a 40 °C per 10 min (MC). Il grado di pulizia è stato misurato con un kit di ispezione ATP+AMP (Lucipak Pen / Lumi Tester PD-30) che valuta la presenza di materia organica e microrganismi tramite luminescenza, mentre la carica microbica è stata quantificata mediante conteggio delle CFU.
+\begin{figure}[H]
+    \maybeincludegraphics[width=0.8\textwidth]{foto 2.png}
+    
+    
+
+         \end{figure}
+
+
+Per il conteggio microbico ogni campione è stato lavato, trattato in 30 ml di PBS con ultrasuoni per 10 min e agitato per 20 s; la sospensione è stata poi coltivata su: agar BHI (batteri totali, condizioni anaerobiche), agar Mitis‑Salivarius (streptococchi, condizioni anaerobiche) e agar Sabouraud (Candida, condizioni aerobiche). La riduzione percentuale è stata calcolata e i dati espressi come media ± SD; le analisi statistiche sono state eseguite con ANOVA e test di comparazione multipla di Tukey (IBM SPSS Statistics 26.0), considerando P < 0,05 come significatività.
+
+Risultati principali
+Negli esperimenti in vitro MC ha ridotto significativamente i conteggi di S. oralis, S. mutans e S. aureus rispetto a CTRL e a UW; NaClO ha eliminato i batteri al di sotto del limite di rilevazione in molti casi. Le immagini SEM hanno mostrato biofilm abbondante sui dischi CTRL e una diminuzione della copertura batterica dopo i trattamenti, con un ordine di efficacia osservato NaClO > MC > UW.
+
+
+
+\begin{figure}[H]
+
+
+    \maybeincludegraphics[width=0.8\textwidth]{figura 4.png}
+    
+
+\end{figure}
+
+
+Nello studio in vivo il trattamento con MC ha ridotto in modo significativo i valori ATP+AMP in 9 su 10 soggetti rispetto al controllo; analogamente, il conteggio delle CFU totali, degli streptococchi e delle Candida è risultato significativamente inferiore dopo MC nella maggior parte dei soggetti. Tuttavia, in alcuni casi (soggetti D, E e H) sono rimaste concentrazioni di Candida dell'ordine di $10^{3}$--$10^{4}$ CFU/ml anche dopo MC, indicando che i funghi possono risultare più resistenti e che potrebbero essere necessari trattamenti aggiuntivi specifici contro le lieviti.
+
+\begin{figure}[H]
+    \maybeincludegraphics[width=0.8\textwidth]{figura 5.png}
+\end{figure}
+
+Considerazioni pratiche e prospettive
+L'ipoclorito di sodio è un disinfettante molto efficace e largamente usato per protesi in varie concentrazioni \citep{Felton2011,FernandesOrsiVillabona2013,RodríguezAcosta2015,Salloum2014}, ma immersioni prolungate o concentrazioni elevate possono alterare le proprietà fisiche dei materiali e causare reazioni indesiderate in soggetti sensibili \citep{ChiaShiZhe2016,Pisani2012}. Pertanto, sono necessari studi clinici per ottimizzare concentrazioni e tempi di esposizione che riducano i biofilm senza danneggiare i dispositivi. Altri agenti con buona azione disinfettante e limitati effetti sui materiali (es. clorexidina, soluzioni specifiche commerciali o nuovi rivestimenti antimicrobici come il grafene) meritano ulteriori indagini \citep{Ribeiro2021,Kiatwarawut2022,Srimaneepong2022}.
+
+\begin{figure}[H]
+    \maybeincludegraphics[width=0.8\textwidth]{figura 6.png}
+\end{figure}
+
+In conclusione, i risultati suggeriscono che il detergente MC offre un vantaggio pratico rispetto al solo lavaggio con acqua o al lavaggio ultrasonico nella rimozione della carica microbica da superfici EVA sia in vitro sia in condizioni di uso reale. Tuttavia, studi più ampi e prolungati sono necessari per definire protocolli standardizzati e per indagare in modo approfondito l'efficacia fungicida e l'eventuale effetto a lungo termine sui materiali.}
+
+\section{Rischi associati ad una cattiva pulizia}
+{Come ricordato in precedenza, i mouthguards, per la loro natura polimerica e la porosità superficiale, possono costituire un serbatoio per batteri, funghi e virus (cfr. figura 2). Questi microrganismi, una volta presenti sul dispositivo, possono essere trasferiti nel cavo orale aumentando il rischio di patologie locali come carie e malattie parodontali; in presenza di lesioni mucose tali agenti possono, in casi estremi, penetrare nel circolo sistemico e compromettere la salute generale (R. S. Richard, T. Glass, 2011).
+
+L'igiene del mouthguard non si limita alla sola detersione: include anche corrette modalità di stoccaggio, asciugatura e verifiche periodiche dello stato di usura. La negligenza di questi aspetti accelera il degrado del dispositivo, che può perdere efficacia protettiva e, nei casi peggiori, diventare esso stesso fonte di traumi orali o provocare irritazioni (R. S. Richard, T. Glass, 2009).
+
+Per questi motivi è essenziale che atleti, allenatori e operatori sanitari conoscano e applichino protocolli adeguati di pulizia, conservazione e controllo dei mouthguards. Un corretto mantenimento contribuisce non solo a ridurre il carico microbico e il rischio infettivo, ma anche a preservare le proprietà meccaniche del dispositivo, garantendo la protezione necessaria durante l'attività sportiva e tutelando la performance dell'atleta (Ashley P., 2014).}
+\begin{figure}[H]
+    \maybeincludegraphics[width=0.8\textwidth]{figura 7.png}
+\end{figure}
+\section{Approfondimento agenti disinfettanti}
+{Nei vari articoli esaminati vengono citati diversi prodotti commerciali utilizzati come decontaminanti per i mouthguards. Di seguito si riporta, per completezza, la composizione dichiarata (quando disponibile) dei prodotti menzionati:
+\begin{itemize}
+    \item \textbf{Oral Care FoamTM}: Aqua; Propylene Glycol; VP/VA Copolymer; Hydrogenated Starch Hydrolysate; PEG-40 Hydrogenated Castor Oil; Sodium Lauroyl Sarcosinate; Aloe Barbadensis Leaf Extract; Hippophae Rhamnoides Fruit Extract; Punica Granatum Fruit Extract; Potassium Thiocyanate; Lactoferrin; Lactoperoxidase; Glucose Oxidase; Glucose Pentaacetate; Glycyrrhiza Glabra Root Extract; Maltitol; Arginine; Glycerin; Aroma; Menthol; Polysorbate 20; Carrageenan; Disodium EDTA; Citric Acid; Sucralose; Sodium Methylparaben; Sodium Benzoate; Potassium Sorbate; Pentylene Glycol.
+
+    \item \textbf{Bite SeptTM}: dichiarata come contenente meno del 5% di tensioattivi cationici, acqua deionizzata, profumi e mediatori di soluzione; le sostanze con azione disinfettante sono riportate come una miscela sinergica di composti quaternari di ammonio.
+
+    \item \textbf{NitrAdine}: Citric Acid; Sodium Lauryl Sulfate; Lactose Monohydrate; Sodium Bicarbonate; Sodium Chloride; Potassium Hydrogen Monopersulfate; Sodium Carbonate; Peppermint Flavour; PVP.
+
+    \item \textbf{Protefix}: Potassium Caroate; Sodium Bicarbonate; Sodium Carbonate; Citric Acid; Sorbitol; VP/VA Copolymer; Sodium Lauryl Sulfate; Sodium Lauryl Sulfoacetate; Aroma; CI 73015.
+
+    \item \textbf{Aftermat Spray}: composizione non reperita nelle fonti consultate.
+\end{itemize}
+\noindent Si segnala che le formulazioni sopra riportate corrispondono alle dichiarazioni commerciali e potrebbero variare in funzione di aggiornamenti di prodotto o differenze regionali; inoltre, la presenza di specifici eccipienti o agenti tensioattivi deve essere considerata quando si valuta l'effetto sui materiali (EVA) e la tollerabilità clinica.}
+
+\chapter{CAPITOLO TERZO}
+\section{Traumi cerebrali negli sport}
+{La commozione cerebrale correlata allo sport (SRC) rappresenta un rilevante problema di sanità pubblica, sia per l'elevata incidenza negli sport di contatto sia per le possibili conseguenze neurologiche, a breve e a lungo termine. Il presente studio ha valutato l'associazione tra l'impiego di paradenti e l'incidenza di SRC in studenti universitari mediante uno studio caso-controllo con propensity score matching. Dei 2.185 soggetti eleggibili, 195 si sono offerti volontari; i dati sono stati raccolti tramite un questionario online (Google Forms) comprendente età, sesso, altezza, peso, livello di contatto sportivo, livello di gioco, tempo di esposizione, frequenza e tipo di utilizzo del paradenti e storia di SRC. L'analisi ha incluso 115 partecipanti praticanti sport di collisione o contatto. Si è confrontata la frequenza d'uso del paradenti tra coppie abbinate e, complessivamente, l'associazione tra uso del paradenti e SRC. Nei gruppi abbinati, i soggetti senza storia di SRC indossavano il paradenti più frequentemente rispetto a quelli con precedente SRC (7/28 vs. 1/28; p = 0,051). L'analisi di regressione logistica ha mostrato un'associazione negativa significativa tra la frequenza d'uso del paradenti e l'incidenza di SRC (odds ratio 0,101; p = 0,041). Entro i limiti dello studio, questi risultati suggeriscono che l'impiego di paradenti potrebbe contribuire a ridurre il rischio di commozioni cerebrali nello sport.
+In primo luogo, la SRC è relativamente frequente, soprattutto negli sport di contatto e collisione: uno studio epidemiologico statunitense del 2013 ha stimato complessivamente circa 2,8 milioni di eventi correlati a lesioni cerebrali traumatiche (circa 2,5 milioni di visite in pronto soccorso, 280.000 ricoveri ospedalieri e quasi 56.000 decessi). In secondo luogo, le forze biomeccaniche eccessive trasmesse al cervello durante un trauma possono innescare una complessa cascata neurochimica che compromette la funzione cerebrale e peggiora la qualità della vita; tra i meccanismi descritti vi è un marcato flusso ionico seguito da depolarizzazione e attivazione di canali ionici voltagedipendenti o ligando\-dipendenti, con fenomeni assimilabili alla cosiddetta "spreading depression" (depressione propagata). Queste evidenze sottolineano l'urgenza di strategie preventive mirate a ridurre sia l'incidenza sia la gravità delle SRC negli sport.}
+\section{Come prevenirli}
+{I mouthguards sono ritenuti potenzialmente protettivi perché assorbono e distribuiscono le forze d'impatto; tuttavia, le evidenze disponibili sono discordanti. Una revisione sistematica su quattro studi ha riportato risultati eterogenei: uno studio mostrava un'associazione fra uso del paradenti e minore incidenza di SRC e perdita di coscienza, mentre gli altri non evidenziavano benefici chiari. Un'ulteriore revisione che ha incluso cinque studi ha rilevato un rapporto di incidenza degli eventi pari a 0,81 a favore dell'uso di paradenti, ma tale effetto non raggiungeva la significatività statistica (p = 0,18). Uno studio di coorte annidato ha invece segnalato una riduzione delle probabilità di SRC associata all'uso del paradenti, e uno studio sul campo ha mostrato che protettori su misura, correttamente adattati, riducono significativamente l'incidenza di SRC rispetto a dispositivi commerciali preconfezionati. Complessivamente, benché alcuni dati suggeriscano una tendenza protettiva, sono necessari studi caso‑controllo rigorosi e ben controllati per confermare questi risultati.
+
+Per ridurre i potenziali fattori di confondimento abbiamo condotto uno studio caso‑controllo con le seguenti scelte metodologiche. Abbiamo selezionato come popolazione di studio studenti universitari specializzati in discipline sportive che praticavano regolarmente lo sport, limitando così la variabilità individuale. Abbiamo adottato un accoppiamento per coppie basato sul propensity score (probabilità stimata di avere una SRC) e, all'interno delle coppie, abbiamo confrontato la frequenza d'uso del paradenti tra soggetti con e senza storia di commozione. Inoltre, è stata effettuata un'analisi di regressione logistica che combinava più covariate in un unico punteggio di propensione per controllare le caratteristiche dei partecipanti.
+
+Sono stati invitati a partecipare 2.185 studenti iscritti ai corsi di salute e scienze dello sport dell'Università di Osaka che praticavano attività sportive in modo regolare. Gli sport inclusi coprivano discipline da collisione o contatto (es. football americano, rugby, lacrosse, karate, Nippon kempo, calcio, basket, pallamano), da contatto limitato (es. baseball, hockey su campo, pallavolo, kendo) e senza contatto (es. tennis, softball, salvataggio, nuoto, ginnastica, atletica). Dei partecipanti totali, 115 praticavano sport di collisione o contatto e i loro dati sono stati impiegati nell'analisi. Lo studio è stato approvato dal Comitato etico della Osaka Dental University (Approvazione n. 110986) e realizzato in conformità alle linee guida STROBE per studi osservazionali.
+
+Il sondaggio è stato somministrato online tramite invito su cellulare e comprendeva due moduli distinti. Il primo modulo raccoglieva il consenso informato, illustrando finalità dello studio e tutela dei dati personali; solo i partecipanti che confermavano il consenso potevano accedere al secondo modulo, il questionario vero e proprio, adattato dall'Accademia giapponese di odontoiatria sportiva per la piattaforma Google Forms. Il questionario includeva domande su: frequenza settimanale e durata giornaliera dell'attività sportiva, numero di gare disputate, tipo e frequenza di utilizzo del paradenti (nessuno, raramente, spesso, sempre), tipologia di paradenti (su misura o commerciali), eventuali episodi di SRC e l'uso del paradenti al momento dell'evento.
+
+La partecipazione era volontaria e anonima; il questionario non permetteva l'identificazione dei singoli partecipanti. L'indagine copriva l'anno solare 2019 (risposte riferite al periodo 1 gennaio–31 dicembre 2019); la raccolta dati è stata avviata il 9 gennaio 2020 e si è conclusa il 1 marzo 2020. Tra le variabili raccolte figuravano età, sesso, sport praticato, ruolo nella squadra, anni di pratica agonistica, altezza, peso, anno accademico, livello di contatto sportivo (classificato in "non contatto", "contatto limitato" e "contatto o collisione"), livello competitivo (locale, intercollege, nazionale), tempo di esposizione settimanale (ore), frequenza di utilizzo del paradenti, tipo di paradenti e numero di SRC riportate.}
+\section{Utilizzo di dispositivi intelligenti}
+{L'impatto della testa nello sport può provocare lesioni cerebrali; misurare con precisione la cinematica della testa con protezioni strumentate (iMG) aiuta a ricostruire i movimenti cerebrali associati agli impatti. Questo studio valuta la validità di un iMG (paradenti strumentato) su un'ampia gamma di accelerazioni lineari e rotazionali mediante prove di caduta su una sagoma antropometrica strumentata (Hybrid III) e confronti con sensori di riferimento, integrando inoltre i dati cinematici in un modello ad elementi finiti (FEA) per stimare la deformazione cerebrale.
+
+Risultati chiave — Gli impatti sperimentali hanno generato un ampio intervallo di cinematiche rappresentative di sport di contatto (es. 16–171 g, 1.330–10.164 rad/s2 e 11.3–41.5 rad/s), con durate di impatto tipiche di 6–18 ms. Il confronto tra le misure ATD e quelle ottenute dall'iMG ha mostrato elevata concordanza: il coefficiente di correlazione di concordanza per i picchi cinematici e per lo sforzo cerebrale previsto è stato di circa 0,97. L'errore quadratico medio normalizzato è risultato maggiore per la velocità di rotazione (5,47 ± 2,61%) e minore per l'accelerazione rotazionale (1,24 ± 0,86%). Questi esiti indicano che l'iMG, in condizioni di laboratorio controllate, stima in modo affidabile la cinematica della testa e le grandezze derivanti utili per la modellazione del danno cerebrale.
+
+Contesto e necessità — Gli sport di contatto espongono gli atleti a forze che possono provocare TBI e, con esposizioni ripetute, aumentare il rischio di esiti a lungo termine (es. CTE). Nonostante la disponibilità di dispositivi indossabili che misurano accelerazione lineare e rotazionale, mancano studi che valutino le prestazioni di iMG alle magnitudini maggiori (PLA > 100 g) e la loro capacità di prevedere risposte cerebrali mediante FEA. Per questo sono necessari confronti sistematici con sensori di riferimento in laboratorio prima di applicazioni su campo.
+
+Dispositivo e acquisizione dati — Il sistema testato è la versione 2 del sistema PROTECHT. L'hardware comprende un accelerometro triassiale H3LIS331DL (range 400 g, risoluzione 12 bit) campionato a 1 kHz e un giroscopio triassiale LSM6DSO (range ~35 rad/s, risoluzione 12 bit) campionato internamente a 1.666 Hz e poi portato a 1 kHz per l'allineamento con l'accelerometro; il filtraggio a bordo dei sensori è stato disabilitato durante la cattura. I sensori sono incapsulati in 1,5 mm di Erkoflex e 2 mm di EVA; il dispositivo è certificato CE e UKCA. 
+\begin{figure}
+    \maybeincludegraphics[width=0.8\textwidth]{figura 8.png}
+\end{figure} 
+
+Elaborazione e trigger — Per ogni evento iMG vengono registrati 104 ms di dati (10 ms pre-trigger e 94 ms post-trigger); il trigger è impostato su una soglia grezza di accelerazione lineare > 10 g su uno qualsiasi degli assi. Le accelerazioni rotazionali sono derivate da serie temporali di velocità angolare e tutte le tracce sono filtrate con un filtro Butterworth passa‑basso del quarto ordine a 160 Hz, scelta coerente con lavori precedenti e confermata dall'analisi del contenuto in frequenza. Le accelerazioni lineari filtrate sono trasformate al centro di massa della testa usando la cinematica rotazionale filtrata; tutti i calcoli sono stati eseguiti in MATLAB (R2022b).
+
+Protocollo sperimentale — I test sono stati eseguiti con prove di caduta su una sagoma Hybrid III (50° percentile maschile) strumentata con un array di nove accelerometri piezoelettrici (PCB 352C23) registrati a 50 kHz e filtrati a 1 kHz secondo il metodo di Padgaonkar per ottenere riferimenti di alta fedeltà. Per modulare la durata e la magnitudine degli impatti, la sagoma è stata equipaggiata con un casco da ciclismo (DesignSter Lightweight Helmet) e fatta cadere su un'incudine obliqua (rivestita) a diversi punti e velocità (2–8 m/s). Complessivamente sono stati eseguiti 91 impatti (25 anteriori, 52 laterali, 14 posteriori). Per coerenza metodologica non è stato impiegato il collo biofedelico, evitando così artefatti dovuti al collo del manichino; gli impatti che avrebbero superato i limiti di misura dei sensori (400 g per l'accelerometro, ~35 rad/s per il giroscopio) sono stati esclusi. Tutte le procedure sono state condotte in conformità con le raccomandazioni CHAMP.
+
+Sintesi — In laboratorio il paradenti strumentato ha fornito misure cinematiche altamente concordanti con il riferimento ATD e ha permesso di alimentare un modello FEA per la stima dello sforzo cerebrale. Questi risultati supportano l'uso degli iMG per valutazioni future in campo, pur sottolineando la necessità di ulteriori studi che esaminino la validità in condizioni reali e alle magnitudini cinematiche estreme associate a eventi traumatici gravi.}
+\section{Modello ad elementi finiti}
+{Per prevedere la risposta cerebrale agli impatti abbiamo impiegato il modello ad elementi finiti sviluppato dall'Imperial College (figura 1E). Il modello replica in dettaglio l'anatomia cerebrale ricavata da immagini RM ad alta risoluzione di un volontario maschio di 34 anni ed è composto da quasi un milione di elementi esaedrici e circa 250.000 elementi quadrilateri. La mesh rappresenta 11 distinti tessuti (cuoio capelluto, cranio, cervello, meningi, spazio subaracnoideo, ventricoli ecc.) e le proprietà meccaniche dei materiali, nonché la convalida comparativa con misure sperimentali (p.es. spostamenti sonomicrometrici e dati di pressione intracranica post‑mortem), sono descritte nelle pubblicazioni di riferimento. Il modello è stato risolto con il codice dinamico non lineare LS‑DYNA utilizzando 20 core su un cluster con 16 GB di RAM.
+
+I carichi di ingresso per le simulazioni sono stati ottenuti dalle accelerazioni lineari e rotazionali misurate al centro di massa sia sull'ATD di riferimento sia sull'iMG; ogni simulazione è stata eseguita per 30 ms, intervallo ritenuto sufficiente perché il carico raggiungesse il valore massimo all'interno del cervello. Come metrica di danno abbiamo calcolato la massima deformazione principale basata sul tensore di Green–Lagrange e, a scopo di sintesi, abbiamo riportato il 90° percentile della distribuzione degli sforzi in tutto il cervello, indicato come Maximum Principal Strain (MPS).
+
+Per i confronti tra ATD e iMG abbiamo considerato le variabili di picco seguenti: peak resultant linear acceleration (PLA), peak resultant rotational acceleration (PRA), peak resultant rotational velocity (PRV) e MPS. Le serie temporali di ATD e iMG sono state allineate impostando come istante temporale 0 il punto corrispondente a 10 ms prima del superamento della soglia di 10 g su entrambi i tracciati; per i confronti sono stati utilizzati 35 ms complessivi di dati.
+\begin{figure}
+    \maybeincludegraphics[width=0.8\textwidth]{figura 9.png}
+\end{figure}
+
+Metriche di validazione e analisi statistiche — Per valutare l'accordo tra i sistemi sono state impiegate più metodologie comunemente usate nella letteratura: regressione lineare (con valori R2 calcolati in RStudio), coefficiente di correlazione di concordanza (CCC), analisi di Bland–Altman e regressione dei prodotti minimi ordinari (Ordinary Least Products regression) per rilevare bias fissi e proporzionali. L'analisi di Bland–Altman è stata svolta con il pacchetto "blandr" in R; le differenze sono state espresse anche in percentuale rispetto al riferimento ATD e visualizzate con grafici personalizzati in R. Abbiamo inoltre calcolato errori relativi medi dei picchi e l'RMSE delle serie temporali; gli RMSE sono stati normalizzati (nRMSE) rispetto alla grandezza dell'impatto secondo la formula riportata in equazione (2). Prima dei calcoli di errore, le tracce sono state rifilate e allineate temporalmente utilizzando il picco lineare grezzo dell'accelerometro dominante (definendo l'inizio della finestra di calcolo a 10 ms prima del picco e la fine a 25 ms dopo il picco).
+
+Impatti raccolti e caratteristiche cinematica — In totale sono state effettuate 91 prove sperimentali; 10 di queste sono state escluse dall'analisi e dalla simulazione cerebrale perché, su almeno un asse di rotazione, il giroscopio ha superato i limiti di misura. Altre 11 prove non contenevano i 10 ms di pre‑trigger; pur mancanti di quel segmento, sono state mantenute nel dataset poiché consentivano comunque la determinazione dei picchi cinematici. Dopo le esclusioni, 81 impatti sono stati analizzati; le durate rilevate variano tra 6 e 18 ms, PLA tra 16 e 171 g, PRA tra 1.330 e 10.164 rad/s2, PRV tra 11.3 e 41.5 rad/s. Le simulazioni FEA associate a questi eventi hanno prodotto MPS comprese fra 0.057 e 0.280.
+
+I profili di accelerazione osservati per urti anteriori, laterali e posteriori (Figura 2) mostrano come la componente dominante della cinematica cambi a seconda del punto di impatto: gli impatti frontali e posteriori tendono ad avere grandi componenti lineari sugli assi z e x e componenti rotazionali elevate sull'asse y, mentre gli impatti laterali producono componenti lineari e rotazionali dominate dagli assi y e x, rispettivamente. Le componenti rotazionali possono inoltre invertirsi di segno durante l'evento, imponendo condizioni di carico complesse all'iMG.
+\begin{figure}
+    \maybeincludegraphics[width=0.8\textwidth]{figura 10.png}
+\end{figure}
+
+    Risultati di accordo e accuratezza — Le analisi di correlazione hanno mostrato elevati valori di R2: il valore più alto è stato osservato per la PLA (R2 $\approx$ 0,99), mentre i valori minimi osservati per PRV e MPS erano dell'ordine di 0,94, indicando una forte correlazione tra le misure iMG e ATD. I coefficienti CCC medi per le misure principali risultavano superiori a 0,95 (il valore soglia predefinito per la validità era 0,80), supportando un buon livello di concordanza complessiva.
+\begin{figure}
+    \maybeincludegraphics[width=0.8\textwidth]{figura 11.png}
+\end{figure}
+Le differenze percentuali nei picchi hanno evidenziato che il maggior scostamento medio si è osservato per il PRA (le misure iMG sono risultate in media inferiori del 6,7% rispetto all'ATD), mentre l'errore relativo più basso è stato riscontrato per PRV (circa 0,8%).
+
+Confrontando le serie temporali con nRMSE, l'accelerazione rotazionale ha mostrato il valore nRMSE più basso (1,24 ± 0,86%), mentre la velocità di rotazione ha presentato il valore più alto (5,47 ± 2,61%) (Tabella 2). I valori minimi e massimi di nRMSE osservati erano rispettivamente 0,12–6,74% per PLA, 0,03–11,68% per PRV e 0,01–6,74% per PRA. Le figure 4 e 5 illustrano esempi di serie temporali con i casi di minore e maggiore nRMSE e i relativi diagrammi di Bland–Altman.
+\
+L'analisi di Bland--Altman ha fornito stime del bias medio e dei limiti di accordo al 95% per le grandezze principali (p.es. PLA, PRV, PRA); i risultati mostrano bias contenuti e limiti di accordo accettabili nel contesto della validazione strumentale (vedi figura 5 per i dettagli numerici e i grafici). L'analisi dei prodotti minimi ordinari ha evidenziato, per PLA, la presenza sia di un bias fisso (intercetta = 3.707; IC 95% 1.37--5.99) sia di un bias proporzionale (pendenza $\approx$ 0.93; IC 95% 0.91--0.95). Per la PRA sono stati riscontrati segnali di bias fissi e proporzionali (riportati nei risultati); per PRV e MPS non e' stata osservata evidenza consistente di bias fisso o proporzionale significativo.
+
+In sintesi, le misure ottenute dall'iMG in condizioni di laboratorio mostrano buona concordanza con il riferimento ATD sia ai livelli dei picchi cinematici sia nelle serie temporali, e i valori di MPS derivati dalle simulazioni FEA risultano coerenti con le misure sperimentali. Questi risultati indicano che, entro i limiti imposti dalle capacità di misura dei sensori e dalle condizioni sperimentali, l'iMG è in grado di fornire dati utili per la modellazione della risposta cerebrale agli impatti.}
+
+\chapter{CAPITOLO QUARTO}
+\section{Risultati}
+{ Abbiamo presentato un paradenti strumentato che permette di misurare una vasta gamma di cinematiche lineari e rotazionali della testa osservate negli sport. Ciò è stato possibile grazie al l'impiego di accelerometri piezoelettrici triassiali e giroscopi che hanno un ampio campo di misura. Abbiamo trovato una stretta concordanza tra il protettore orale strumentato (iMG) e le misure di accelerazioni lineari e rotazionali della testa e velocità di rotazione prodotte da impatti controllati della testa del casco a diverse posizioni d'impatto e velocità). Abbiamo anche previsto lo stress cerebrale come misura di risultato chiave da dati iMG e ATD utilizzando un modello FE dettagliato e convalidato del cervello umano. Questa analisi ha confermato l'accuratezza e l'affidabilità dei sensori di iMG per la misurazione della cinematica della testa e della deformazione cerebrale nelle condizioni d'impatto simulate.
+I dati misurati relativi alla cinematica iMG avevano un valore totale di coefficiente di concordanza (CCC) pari a 0,970 rispetto al sistema di misurazione di riferimento ATD, che rispettava le norme minime del settore per passare ai test sul campo. Il valore totale di CCC riportato nel presente studio è simile a quelli riportati in precedenti pubblicazioni che hanno valutato una coorte di protezioni mediali e simile ad una versione precedente dell'attuale proteggimento. Tuttavia, i test condotti da entrambi gli studi di cui sopra hanno utilizzato un impianto sperimentale alternativo: il test condotto da Jones. Ha utilizzato un pendolo su una testa ATD nuda e il test riportato da Jones e Brown utilizzato un impattore lineare pneumatico su una forma della testa ATD con elmo, entrambi gli studi hanno raggiunto solo i PLA fino a 100 g a causa delle limitazioni dell'attrezzatura. Sono stati segnalati LMP superiori a 100 g in sport come il pugilato, il football americano. Tali elevate magnitudini di accelerazione hanno un'elevata probabilità di causare lesioni cerebrali traumatiche, anche se va notato che le maggiori magnitudini di deformazione dei tessuti cerebrali sono dovute prevalentemente all'aumento della cinematica rotazionale che accompagna l'elevata cinematica lineare. Poiché la registrazione e la modellazione di impatti di grandi dimensioni potrebbero consentire ai ricercatori di studiare meglio i meccanismi causali del danno, la validità e l'affidabilità degli input cinematici sul campo sono vitali, richiedendo che gli IMG siano convalidati in un ampio intervallo di cinematiche, come è stato fatto in questo studio.
+Analisi di regressione del prodotto minore ordinario ha mostrato bias fissi e proporzionali per l'accelerazione lineare e rotazionale. Il bias proporzionale potrebbe suggerire che, con l'aumentare dell'entità dell'impatto, aumenta anche la variabilità nell'accordo tra ATD e iMG. Tuttavia, analizzati tramite differenza percentuale, i dati si sono conformati ad una distribuzione homoscedastica, suggerendo che l'entità dell'errore aumenta solo in linea con l'entità dell'impatto e non a causa della crescente variabilità. L'analisi di Bland-Altman ha mostrato una leggera sopravvalutazione del PLA all'interno del iMG del 2,2% e una sottostima del PRA del 6,16%. Limiti di accordo variano tra il 14,4 e il 10% (24,4% assoluto) per PLA, tra il 13,7 e il 15% (28,7% assoluto) per PRV e tra l'8,7 e il 21% (29,7% assoluto) per PRA. Attualmente non esistono criteri clinicamente significativi per definire ciò che costituisce un accordo accettabile con gli IMG. Tuttavia, questi risultati sono paragonabili e nel caso di PLA inferiori alle precedenti convalide di protesi dentarie, dove il protettore orale con le migliori prestazioni ha riportato rispettivamente un limite di accordo del 31,7% e 29,7% per PLA e PRA. Si riconosce che l'PRA nel presente studio è inferiore ai valori dei sistemi comparabili, con la CCC che va da 0,965 a 0,986 in condizioni di impatto lineare rispetto alla CCC di 0,945 nello studio attuale. Tali differenze potrebbero essere dovute alla ridotta frequenza di campionamento del l'attuale iMG, per cui il processo di differenziazione introduce un rumore aggiuntivo. Tuttavia, le CCCS sono ancora ben al di sopra degli standard del settore [30].
+È importante valutare l'accuratezza della forma generale dei dati cinematici delle serie temporali se tali dati sono utilizzati per prevedere la risposta del tessuto cerebrale [10]. L'errore medio RMS (e nRMS) per l'accelerazione lineare e la velocità di rotazione è stato 2,76 1,61 g (2,8 1,3%) e 1,5 0,9 rad/s (5,5 2,6%), rispettivamente. Gli errori misurati nel nostro studio sono comparabili e su base normalizzata inferiori a quelli riportati [10], dove gli errori medi RMS (e NRMS) per l'accelerazione lineare e la velocità di rotazione erano rispettivamente 3,9 2,1 g (9,9 4,4%) e 1,0 0,8 rad/s (10,4 9,9%).
+La massima deformazione cerebrale principale prevista dagli input di ATD o iMG ha mostrato alti livelli di accordo, con un valore elevato di CCC di 0,970 e un errore relativo medio basso di 1,67%. Il limite di Bland-Altman del 95% dell'analisi concordante riporta un bias del l'1,35%, con limiti compresi tra il 13,85% e il 16,59%, mentre la regressione del prodotto minore ordinario non ha riportato alcun bias fisso o proporzionale. Come discusso in precedenza, sebbene l'analisi di Bland-Altman richieda solitamente un livello a priori stabilito di accordo tra le due misure, attualmente non c'è nessun livello stabilito di accordo informato dalle misure cliniche all'interno della letteratura di modellazione del cervello. Questo studio, per la prima volta, fornisce i risultati di questa analisi per lo sforzo cerebrale e spera di incoraggiare approcci simili in futuro quando si misura la validità dei GIM che sono usati per prevedere lo sforzo cerebrale tramite modelli di elementi finiti del cervello umano.
+Gli impatti della forma del capo sul l'incudine obliquo hanno esposto il dispositivo iMG al PLA che varia da 16 a 171 g, PRA che varia da 1330 a 10,164 rads/s2, PRV che varia da 11.3 a 41.5 rad/s, e durate d'impatto di 6-18 ms. Sebbene l'uso di un casco possa essere considerato come una riduzione della generalizzabilità agli sport senza casco, queste gamme di cinematica della testa rappresentano quelle riportate in una serie di sport. Nel rugby, i valori di PLR e PRR sono stati generalmente indicati come 22,2 16,2 g e 3902 3948 rads/s2, con durate medie di impatto di 12 ms per tutti gli impatti. In un altro studio, gli impatti positivi reali sono stati segnalati in PLAs da 10 a 80 g e PRA da 1000 rad/s2 a 8000 rad/s2 tra i vari iMGs che avevano raggiunto nei laboratori CCCs di oltre 0,95, ma non sono state riportate durate di impatto. Nel pugilato, ricostruzioni di laboratorio di vari pugni suscitato una gamma di accelerazioni con brevi durate, da PLAs di 24,1 12,5 g e 71,2 32,2 g per i pugni uppercut e gancio, rispettivamente, a PMR di 3181 1343 rad/s2 e 9306 4485 rad/s2 per i colpi di uppercut e di hook. Nell'ambito dello sport, mentre la maggior parte degli impatti rientrerà nei range discussi, possono verificarsi impatti di magnitudine molto più elevata e possono essere associati a lesioni cerebrali. Come discusso in precedenza, la perdita di coscienza è stata associata a pugni da boxe di 123 ( 65), e commozione cerebrale è stata associata con impatti di regole australiane non elmetted producendo PLA di oltre 100 g e 146 g nei giocatori di football americano. Il casco da boxe è stato testato anche per PLR fino a 123 3 g e 8605 113 rad/s2, indicando la necessità di altri strumenti destinati all'uso nella boxe che siano validi entro questi intervalli. Sebbene questi impatti siano rari, con solo lo 0,5% dei PLA osservati sopra i 106 g e il 12,7% dei RAP osservati sopra i 7900 rad/s2 nel rugby, la loro importanza per quanto riguarda il riconoscimento delle lesioni è elevata, e se gli input devono essere alimentati in avanti per capire il movimento cerebrale sottostante, È di vitale importanza che i sensori siano validi entro questi intervalli.}
+
+
+
+{Abbiamo presentato un paradenti strumentato capace di misurare un ampio spettro di cinematiche lineari e rotazionali osservate negli sport, grazie all'impiego congiunto di accelerometri piezoelettrici triassiali e giroscopi con elevato campo di misura. Le misure ottenute in impatti controllati della sagoma equipaggiata con casco hanno mostrato stretta concordanza tra il dispositivo strumentato (iMG) e i riferimenti ATD, permettendo inoltre di prevedere una misura di interesse fisiopatologico (stress/deformazione cerebrale) mediante un modello FE dettagliato e convalidato.
+
+Il valore complessivo del coefficiente di correlazione di concordanza (CCC) tra le misure cinematiche iMG e il sistema di riferimento ATD è risultato pari a 0,970, valore compatibile con gli standard minimi richiesti per passare a valutazioni in campo e coerente con precedenti pubblicazioni su dispositivi simili. Studi precedenti che hanno impiegato configurazioni sperimentali differenti (p.es. pendolo su ATD nudo o impattore pneumatico su ATD con elmo) hanno spesso raggiunto PLA fino a 100 g per limiti strumentali; tuttavia sono stati segnalati PLA superiori a 100 g in sport quali pugilato e football americano. Va inoltre sottolineato che l'incremento della cinematica lineare è spesso accompagnato da un aumento della componente rotazionale, principale responsabile degli elevati livelli di deformazione tissutale.
+
+L'analisi con regressione dei prodotti minimi ordinari ha evidenziato bias sia fissi sia proporzionali per le misure di accelerazione lineare e rotazionale; il bias proporzionale suggerisce un aumento dell'accordo variabile con la magnitudine dell'impatto. L'analisi delle differenze percentuali ha però mostrato tipicamente una distribuzione omoscedastica, indicando che l'errore cresce proporzionalmente all'entità dell'impatto piuttosto che in termini di variabilità aumentata.
+
+L'analisi di Bland–Altman ha evidenziato una lieve sovrastima del PLA da parte dell'iMG (≈ +2,2%) e una sottostima del PRA (≈ −6,16%). I limiti di accordo ottenuti variano, per esempio, approssimativamente fra 14,4% e −10% (24,4% in valore assoluto) per la PLA, fra 13,7% e 15% (28,7% assoluto) per la PRV e fra 8,7% e 21% (29,7% assoluto) per la PRA. Pur in mancanza di criteri clinici universalmente accettati sull'ampiezza di accordo richiesta per gli iMG, tali livelli sono confrontabili con precedenti convalide di protezioni orali dove sono stati riportati limiti di accordo per PLA e PRA nell'ordine del 29–32%.
+
+Le differenze osservate per PRA rispetto ad altri sistemi (ad es. CCC riportate tra 0,965 e 0,986 in condizioni specifiche vs 0,945 nel presente studio) possono essere in parte imputate alla minore frequenza di campionamento dell'iMG corrente, che amplifica il rumore introdotto durante la derivazione numerica. Nonostante ciò, i valori di CCC rimangono superiori alla soglia di validità adottata.
+
+Per quanto riguarda la forma delle serie temporali, l'errore medio RMS (e nRMS) per l'accelerazione lineare è stato 2,76 ± 1,61 g (2,8 ± 1,3%) e per la velocità di rotazione 1,5 ± 0,9 rad/s (5,5 ± 2,6%). Questi risultati normalizzati sono in generale inferiori a quelli riportati da alcuni lavori precedenti (p.es. 3,9 ± 2,1 g e 9,9 ± 4,4% per PLA normalizzato; 1,0 ± 0,8 rad/s e 10,4 ± 9,9% per PRV), indicando buona fedeltà delle serie temporali misurate.
+
+La stima della massima deformazione principale (MPS) derivata dagli input ATD o iMG ha mostrato elevata concordanza (CCC ≈ 0,970) e un errore relativo medio contenuto (≈ 1,67%). L'analisi di Bland–Altman sulla MPS ha riportato un bias medio di circa 1,35% con limiti di accordo compresi tra ~13,85% e ~16,59%; la regressione dei prodotti minimi non ha evidenziato bias fisso o proporzionale significativo per la MPS.
+
+Dal punto di vista operativo, gli impatti sperimentali hanno esposto l'iMG a PLA da 16 a 171 g, PRA da 1.330 a 10.164 rad/s2, PRV da 11,3 a 41,5 rad/s e durate di impatto comprese tra 6 e 18 ms. Sebbene l'impiego del casco modifichi la generalizzabilità ad alcuni sport senza casco, queste gamme di magnitudine e durata sono rappresentative di diversi sport di contatto; impatti estremi, pur rari, possono raggiungere valori superiori e sono clinicamente rilevanti per la determinazione del rischio di lesione.
+
+In conclusione, i dati acquisiti in laboratorio indicano che l'iMG, entro i limiti imposti dalla sua fascia di misura e dalle condizioni sperimentali adottate, fornisce misure cinematiche e stime di deformazione cerebrale sufficientemente accurate per studi di validazione e per future applicazioni in campo, pur richiedendo ulteriori approfondimenti per condizioni estreme e ottimizzazioni di campionamento per ridurre il rumore nelle stime rotazionali.}
+
+\section{Ulteriore ricerca}
+{Una limitazione importante di questo lavoro è il posizionamento dell'iMG sulla parte superiore della sagoma (DTA): la geometria della testa impiegata non ha permesso di inserire il dispositivo all'interno della «mascella», come effettuato in alcuni studi precedenti. Un posizionamento mandibolare riprodurrebbe più fedelmente le condizioni in vivo, ma mantenere una mascella mobile all'interno di una sagoma di prova è complesso a causa dell'assenza di contrazione mandibolare attiva; studi precedenti hanno quindi adottato soluzioni meccaniche (p.es. fissaggio con una piastra) per prevenire movimenti relativi tra iMG e mascella superiore. Pur riconoscendo che una mascella mobile introduce ulteriori sorgenti di rumore, lo scopo primario qui è stato caratterizzare la validità strumentale e le procedure di elaborazione dei segnali in condizioni controllate, cioè in assenza del rumore biofidale tipico del campo.
+
+I limiti di laboratorio implicano che i risultati attuali descrivono la validità dell'iMG in condizioni sperimentali e non la validità degli impatti in vivo. In laboratorio è possibile isolare e trattare sorgenti di errore quali il rumore intrinseco del sensore, l'allineamento degli assi, la differenziazione numerica e la trasformazione al centro di massa, applicando filtraggi e procedure di pre‑elaborazione; in ambiente reale invece il «rumore» può assumere forme complesse (es. morso, urla, contatti accidentali sui sensori) che richiedono algoritmi specifici per l'identificazione e la rimozione del vero segnale d'interesse. Per questo motivo il lavoro futuro dovrebbe focalizzarsi su metodi per riconoscere e separare il rumore biofidale in condizioni controllate — ad esempio mediante ATD appositamente progettati o segnali artificiali — e validare procedure robuste di identificazione degli eventi in campo.
+
+Si segnala inoltre che 10 prove hanno presentato un mancato pre‑campionamento a causa di un errore software; tali prove sono state comunque incluse nel dataset in quanto risultavano utili per la determinazione dei picchi cinematici principali. Questa scelta andrà considerata quando si estenderanno le analisi a set di dati più ampi o a studi longitudinali sul campo.
+
+Nonostante queste limitazioni, lo studio mostra che l'iMG possiede una validità di laboratorio adeguata come indicato dall'accordo con l'ATD (CCC media ≈ 0,970) su un ampio intervallo di PLA, PRA, PRV e durate d'impatto. Anche le stime derivate per la deformazione cerebrale (MPS) risultano coerenti tra iMG e ATD (CCC ≈ 0,97), suggerendo che i dati iMG possono essere usati come input utili per simulazioni FEA quando le condizioni sperimentali sono adeguatamente controllate.
+
+La convalida qui presentata non affronta ancora l'identificazione automatica di impatti veri vs falsi positivi né la completa caratterizzazione del rumore in campo; tuttavia, combinando i dati iMG con procedure di verifica video e con algoritmi di post‑processing robusti, il sistema potrebbe diventare uno strumento pratico per allenatori e medici per identificare eventi di grande entità in ambiente reale e per quantificare le sollecitazioni di impatto nello sport. Infine, il protocollo sperimentale proposto fornisce un approccio riproducibile per valutare la validità dei sensori iMG su una vasta gamma di cinematica della testa, e può essere adattato per testare miglioramenti hardware/software futuri.}
+
+\chapter{CONCLUSIONI}
+{Dalla revisione emerge con chiarezza l'importanza del mouthguard e, ancor più, della sua corretta utilizzazione. È opportuno proseguire la ricerca per ampliare le conoscenze disponibili: questo tema interessa infatti atleti di ogni età e disciplina e richiede evidenze sempre più solide per orientare pratiche cliniche e raccomandazioni preventive.
+
+In attesa di nuovi studi, dagli articoli esaminati si possono ricavare indicazioni pratiche, non esaustive ma utili, per la disinfezione e la manutenzione di un mouthguard impiegato da un atleta:
+\begin{itemize}
+    \item Disinfettare il dispositivo dopo ogni utilizzo e conservarlo in un contenitore ventilato dedicato;
+    \item Procedere a una pulizia meccanica con spazzolino per rimuovere placca morbida e residui salivari; a integrazione si può impiegare un tensioattivo enzimatico per migliorare la pulizia profonda;
+    \item Asciugare accuratamente il dispositivo prima di riporlo nel contenitore
+\end{itemize}
+
+Queste semplici accortezze possono contribuire a mantenere il mouthguard in condizioni igieniche adeguate, riducendo il rischio di infezioni orali e migliorando il comfort dell'atleta durante l'uso.
+}
+
+\chapter*{RINGRAZIAMENTI}
+Scrivi qui i tuoi ringraziamenti personali.
+
+\bibliographystyle{plainnat}  % Cambia da plain a plainnat
+\bibliography{bibliografia}    % Assicurati che bibliografia.bib sia nella stessa cartella
+
+\end{document}
